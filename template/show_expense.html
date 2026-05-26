@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Show Expenses</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+            padding:30px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid gray;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:black;
+            color:white;
+        }
+
+        .search-box{
+            margin-bottom:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Expense List</h1>
+
+    <form action="/search" method="get">
+
+        <input 
+            type="text" 
+            name="keyword"
+            placeholder="Search expense"
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <br>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Title</th>
+            <th>Expense</th>
+            <th>Month</th>
+            <th>Date</th>
+            <th>Budget</th>
+
+        </tr>
+
+        {% for i in data %}
+
+        <tr>
+
+            <td>{{ i.id }}</td>
+            <td>{{ i.title }}</td>
+            <td>{{ i.expense }}</td>
+            <td>{{ i.month }}</td>
+            <td>{{ i.date }}</td>
+            <td>{{ i.month_budget }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
